@@ -1,5 +1,5 @@
 // server.js
-require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const { sequelize } = require("./models"); // ✅ No need to use ./models/index.js explicitly
@@ -8,10 +8,10 @@ const taskRoutes = require("./routes/taskRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
-
+require("dotenv").config();
 // ✅ Middleware
 app.use(cors());
-app.use(express.json());ṭ
+app.use(express.json());
 
 // ✅ Routes
 app.use("/api/auth", authRoutes);
